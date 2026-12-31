@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://jobpulse:jobpulse@db:5432/jobpulse
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jobpulse
+      POSTGRES_PASSWORD: jobpulse
+      POSTGRES_DB: jobpulse
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:
